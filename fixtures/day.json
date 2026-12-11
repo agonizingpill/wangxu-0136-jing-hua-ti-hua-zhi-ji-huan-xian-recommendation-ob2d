@@ -1,0 +1,132 @@
+{
+  "catalog": {
+    "jacquard_motifs": [
+      {
+        "code": "FERN",
+        "family": "botanical",
+        "ends": 144,
+        "thread_um": 320,
+        "twist": "S",
+        "color": "olive",
+        "grams_per_m": 41
+      }
+    ],
+    "spool_lots": [
+      {
+        "code": "OL-07",
+        "shade": "olive",
+        "spun_um": 329,
+        "twist": "S",
+        "grams": 220,
+        "dry": 1,
+        "shelf": "S-4"
+      }
+    ],
+    "loom_positions": [
+      {
+        "code": "L-N",
+        "running": "FERN",
+        "capacity": 200,
+        "current_um": 310,
+        "free_after": 40,
+        "close_at": 210,
+        "rate": 0.6
+      }
+    ],
+    "weave_orders": [
+      {
+        "code": "ORD-2",
+        "motif": "FERN",
+        "meters": 2,
+        "due_by": 95,
+        "priority": 2,
+        "class_group": "重阳下午班",
+        "hold_cost": 5
+      },
+      {
+        "code": "ORD-HELD",
+        "motif": "FERN",
+        "meters": 1,
+        "due_by": 40,
+        "priority": 1,
+        "class_group": "上午织机演示",
+        "hold_cost": 3
+      }
+    ],
+    "loom_tickets": [
+      {
+        "code": "T-PREV",
+        "order_code": "ORD-HELD",
+        "loom": "L-N",
+        "spool": "OL-07",
+        "held_grams": 18,
+        "expected_order": 1,
+        "expected_spool": 1,
+        "finish": 40
+      }
+    ]
+  },
+  "steps": [
+    [
+      "预估穿经毛纱",
+      "motif-material",
+      "viewer",
+      {
+        "code": "FERN",
+        "meters": 2
+      },
+      {
+        "grams": 101
+      }
+    ],
+    [
+      "测算装机后的建议",
+      "suggest-loom-turn",
+      "viewer",
+      {
+        "code": "ORD-2"
+      },
+      {
+        "status": "recommended"
+      }
+    ],
+    [
+      "领班锁纱并占用机位",
+      "reserve-loom-turn",
+      "operator",
+      {
+        "code": "T-NEW",
+        "order": "ORD-2",
+        "if_order": 1
+      },
+      {
+        "status": "reserved",
+        "finish": 52
+      }
+    ],
+    [
+      "仓库标记受潮",
+      "revise-spool",
+      "operator",
+      {
+        "code": "OL-07",
+        "if_revision": 2,
+        "dry": 0
+      },
+      {
+        "revision": 3
+      }
+    ],
+    [
+      "剩余织单改为人工排程",
+      "suggest-loom-turn",
+      "viewer",
+      {
+        "code": "ORD-2"
+      },
+      {
+        "status": "manual_schedule"
+      }
+    ]
+  ]
+}
