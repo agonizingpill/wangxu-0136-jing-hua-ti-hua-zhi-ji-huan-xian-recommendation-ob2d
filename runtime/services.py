@@ -4,7 +4,6 @@ from hashlib import sha256
 from importlib import import_module
 import logging
 import os
-from pathlib import Path
 import sqlite3
 import time
 

@@ -1,8 +1,7 @@
 """按捻向、直径偏差和克数找合格纱批，缺测不得当零损耗。"""
 import json
-import math
 from runtime.errors import BusinessError
-from runtime.records import active, expect, pick, read, require, rows, terms
+from runtime.records import active, expect, pick, read, require, rows
 
 
 FIELDS = ('shade', 'spun_um', 'twist', 'grams', 'dry', 'shelf')

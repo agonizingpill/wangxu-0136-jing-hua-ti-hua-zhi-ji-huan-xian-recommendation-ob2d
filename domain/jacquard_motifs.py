@@ -2,7 +2,7 @@
 import json
 import math
 from runtime.errors import BusinessError
-from runtime.records import active, expect, pick, read, require, rows, terms
+from runtime.records import expect, pick, read, require, rows
 
 
 FIELDS = ('family', 'ends', 'thread_um', 'twist', 'color', 'grams_per_m')

@@ -1,0 +1,58 @@
+{
+  "title": "两米蕨纹工时报价复盘（wangxu-0136）",
+  "story_order": {
+    "code": "ORD-Q-2M",
+    "motif": "FERN",
+    "meters": 2,
+    "due_minute": 80,
+    "wait_fee_coef": 20,
+    "class_group": "班头班"
+  },
+  "timing_origins": [0, 480, 1440, 2880, 10080],
+  "story_machines": [
+    {
+      "code": "L-JIA",
+      "condition_class": "甲",
+      "delivery_minute": 14,
+      "setup_minutes": 12,
+      "role": "winner"
+    },
+    {
+      "code": "L-YI",
+      "condition_class": "乙",
+      "delivery_minute": 58,
+      "setup_minutes": 6,
+      "role": "setup_quick_delivery_late"
+    },
+    {
+      "code": "L-BING",
+      "condition_class": "丙",
+      "delivery_minute": 10,
+      "setup_minutes": 15,
+      "role": "delivery_quick_setup_long"
+    }
+  ],
+  "expected_quote": {
+    "loom": "L-JIA",
+    "delivery_minute": 14,
+    "setup_minutes": 12
+  },
+  "expected_review_after_downtime": {
+    "status": "pending_review",
+    "verdict": "cross_partial",
+    "cross_pattern": true,
+    "partial_delivery_looms": ["L-BING"],
+    "partial_setup_looms": ["L-YI"]
+  },
+  "scale": {
+    "machine_count": 64,
+    "condition_a_count": 32,
+    "condition_b_count": 32,
+    "spool_count": 32,
+    "quotes": 5,
+    "median_limit_ms": 12,
+    "condition_a_pair": {"delivery_minute": 14, "setup_minutes": 12},
+    "condition_b_pair": {"delivery_minute": 58, "setup_minutes": 6},
+    "order_code": "ORD-Q-SCALE"
+  }
+}
